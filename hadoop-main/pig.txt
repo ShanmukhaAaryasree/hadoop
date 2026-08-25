@@ -1,0 +1,132 @@
+Load command in pig
+div = load 'pigdata/NYSE_dividends.txt' as (exchange, symbol, date, dividend);
+
+divs = load 'pigdata/NYSE_dividends.txt' using  PigStorage('\t') as  
+(exchange:chararray,symbol:chararray,date:datetime,dividend:float);
+
+symbol =foreach divs generate symbol,dividend;
+
+dump symbol
+
+
+divs = load 'pigdata/NYSE_dividends.txt' using  PigStorage('\t') as  
+(exchange:chararray,symbol:chararray,date:datetime,dividend:float);
+
+symbol =foreach divs generate $0,$1,$3;
+dump symbol
+
+prices = load 'pigdata/NYSE_daily.txt' as (exchange, symbol, date, open, high, low, close,
+volume, adj_close);
+gain = foreach prices generate symbol,open,close, close - open;
+
+dump gain
+
+gain2 = foreach prices generate $1,$3,$6,  $6 - $3;
+
+
+prices = load 'pigdata/NYSE_daily.txt' as (exchange, symbol, date, open, high, 
+low, close,
+volume, adj_close);
+
+beginning = foreach prices generate ..open; -- produces exchange, symbol, date, open
+
+dump beginning
+
+middle = foreach prices generate open..close; -- produces open, high, low, close
+end = foreach prices generate volume..; -- produces volume, adj_close
+
+bball = load 'pigdata/baseball.txt' as (name:chararray, team:chararray,
+position:bag{t:(p:chararray)}, bat:map[]);
+
+ bb =foreach bball generate $0,$2;
+ bb1 =foreach bball generate $0,flatten($2);
+
+ dump bb1;
+
+
+bball = load 'pigdata/baseball.txt' as (name:chararray, team:chararray,
+position:bag{t:(p:chararray)}, bat:map[]);
+
+avg = foreach bball generate name,bat#'batting_average',bat#'grand_slams'; ---map element
+
+dump avg;
+cm = foreach divs generate $0,$1,$2,$3 *100;
+
+filter
+divs = load 'pigdata/NYSE_dividends.txt' as (exchange:chararray, symbol:chararray,
+date:chararray, dividends:float);
+cm = filter divs by symbol matches 'CM.*';
+
+dump cm
+
+divs = load 'pigdata/NYSE_dividends.txt' as (exchange:chararray, symbol:chararray,
+date:chararray, dividends:float);
+cm =filter divs by $3 >0;
+
+
+cm =filter divs by $3 >0 and $3 <=0.3;
+
+ 
+group by
+ daily = load 'pigdata/NYSE_daily.txt' as (exchange, stock);
+
+grpd = group daily by stock;
+cnt = foreach grpd generate group, COUNT(daily);
+
+daily = load 'pigdata/NYSE_daily.txt' as (exchange, stock);
+grpd = group daily by stock;
+cnt = foreach grpd generate group, COUNT(daily);
+store cnt into 'pigdata/by_group';
+
+daily = load 'pigdata/NYSE_daily.txt' as (exchange, stock, date, dividends);
+grpd = group daily by (exchange, stock);
+avg = foreach grpd generate group, AVG(daily.dividends);
+
+input_data =load 'pigdata/words' as (line);
+split_data = foreach input_data generate flatten(TOKENIZE(line)) as word;
+group_data = group split_data by word;
+wordcount =foreach group_data generate group, COUNT(split_data.word);
+
+daily = load 'pigdata/NYSE_daily.txt' as (exchange:chararray, symbol:chararray,
+date:chararray, open:float, high:float, low:float, close:float,
+volume:int, adj_close:float);
+bydate = order daily by date;
+dump bydate;
+
+daily = load 'pigdata/NYSE_daily.txt' as (exchange:chararray, symbol:chararray,
+date:chararray, open:float, high:float, low:float, close:float,
+volume:int, adj_close:float);
+bydate = order daily by date,symbol;
+
+limit
+
+daily = load 'pigdata/NYSE_daily.txt' as (exchange:chararray, symbol:chararray,
+date:chararray, open:float, high:float, low:float, close:float,
+volume:int, adj_close:float);
+
+first10 = limit daily 10;
+
+dump first10
+
+smp =sample daily 0.1;
+
+customers = LOAD 'pigdata/customers.txt' USING PigStorage(',')
+   as (customer_id:int, name:chararray, age:int, address:chararray, salary:int);
+  
+
+orders = LOAD 'pigdata/orders.txt' USING PigStorage(',')
+   as (oid:int, date:chararray, customer_id:int, amount:int);
+
+customer_orders = JOIN customers BY customer_id, orders BY customer_id;
+
+outer_left = JOIN customers BY customer_id LEFT OUTER, orders BY customer_id;
+	
+illustrate outer_right;
+explain outer_right;
+
+union operator
+
+split 
+
+student_details = LOAD 'pigdata/student.txt' USING PigStorage(',')
+   as (id:int, firstname:chararray, lastname:chararray, age:int, phone:chararray, city:chararray);

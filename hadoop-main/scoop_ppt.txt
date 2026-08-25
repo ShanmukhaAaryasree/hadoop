@@ -1,0 +1,122 @@
+# Apache Sqoop Presentation
+
+## Slide 1: Title Slide
+
+**Apache Sqoop**\
+A Tool for Efficient Data Transfer Between Hadoop and Relational Databases
+
+---
+
+## Slide 2: Introduction to Sqoop
+
+- Apache Sqoop is a tool designed for efficiently transferring bulk data between Apache Hadoop and structured databases.
+- It helps in importing data from RDBMS (MySQL, Oracle, SQL Server, etc.) to Hadoop (HDFS, Hive, HBase).
+- It also allows exporting data from Hadoop back to RDBMS.
+
+---
+
+## Slide 3: Why Use Sqoop?
+
+- Automates data transfer, reducing manual effort.
+- Highly optimized for parallel data transfer.
+- Handles large volumes of data efficiently.
+- Ensures data consistency and integrity.
+- Supports various databases and data warehouses.
+
+---
+
+## Slide 4: Sqoop Architecture
+
+- **Client**: Command-line interface (CLI) to interact with Sqoop.
+- **Connector**: JDBC-based connectors for different RDBMS.
+- **MapReduce Framework**: Uses Hadoop’s MapReduce to transfer data in parallel.
+- **HDFS / Hive / HBase**: Target storage for imported data.
+
+---
+
+## Slide 5: Sqoop Import Process
+
+- Imports structured data from RDBMS to Hadoop.
+- Uses **JDBC connectors** for database connectivity.
+- Runs as a MapReduce job to read and write data in parallel.
+- Stores data in **HDFS**, **Hive**, or **HBase**.
+- Command Example:
+  ```
+  sqoop import \
+  --connect jdbc:mysql://localhost/dbname \
+  --username root --password password \
+  --table employees \
+  --target-dir /user/hadoop/employees
+  ```
+
+---
+
+## Slide 6: Sqoop Export Process
+
+- Exports structured data from Hadoop to RDBMS.
+- Uses JDBC connectors for database connectivity.
+- Runs as a MapReduce job to write data efficiently.
+- Command Example:
+  ```
+  sqoop export \
+  --connect jdbc:mysql://localhost/dbname \
+  --username root --password password \
+  --table employees \
+  --export-dir /user/hadoop/employees
+  ```
+
+---
+
+## Slide 7: Sqoop Commands
+
+- **List Databases:**
+  ```
+  sqoop list-databases --connect jdbc:mysql://localhost/ --username root --password password
+  ```
+- **List Tables:**
+  ```
+  sqoop list-tables --connect jdbc:mysql://localhost/dbname --username root --password password
+  ```
+- **Incremental Import:**
+  ```
+  sqoop import --connect jdbc:mysql://localhost/dbname \
+  --username root --password password \
+  --table employees \
+  --incremental append --check-column id --last-value 100
+  ```
+
+---
+
+## Slide 8: Sqoop Integration with Hadoop Ecosystem
+
+- **HDFS**: Stores imported raw data.
+- **Hive**: Enables SQL-based querying on imported data.
+- **HBase**: Allows NoSQL storage and quick lookups.
+- **Oozie**: Automates and schedules Sqoop jobs.
+
+---
+
+## Slide 9: Advantages and Limitations
+
+### Advantages:
+
+- Highly scalable and parallel execution.
+- Supports various databases.
+- Seamless integration with Hadoop ecosystem.
+
+### Limitations:
+
+- Limited support for complex transformations.
+- Requires Java and Hadoop knowledge.
+- Dependent on database performance.
+
+---
+
+## Slide 10: Conclusion
+
+- Sqoop is a powerful tool for data ingestion between RDBMS and Hadoop.
+- It improves efficiency, scalability, and data consistency.
+- Ideal for enterprises managing large-scale data processing.
+
+Thank you! Questions?
+

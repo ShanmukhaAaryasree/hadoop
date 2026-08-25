@@ -1,0 +1,71 @@
+list           --list the table
+status     --  Provides the status of HBase, for example, the number of servers
+version  -- version
+table_help   --Provides help for table-reference commands.
+whoami  --This command returns the user details of HBase.
+
+create 'emp', 'personal data', 'professional data'
+
+put 'emp','1','personal data:name','raju'
+put 'emp','1','personal data:city','hyderabad'
+put 'emp','1','professional data:designation','manager'
+put 'emp','1','professional data:salary','50000'
+
+put 'emp','2','personal data:name','ravi'
+put 'emp','2','personal data:city','chennai'
+put 'emp','2','professional data:designation','sr manager'
+put 'emp','2','professional data:salary','30000'
+
+put 'emp','3','personal data:name','prem'
+put 'emp','3','personal data:city','mumbai'
+put 'emp','3','professional data:designation','sr.engineer'
+put 'emp','3','professional data:salary','40000'
+
+get 'emp', '1'
+get 'emp', 'row1', {COLUMN ⇒ 'personal:name'}
+
+get 'emp', 'row1', {COLUMN ⇒ 'personal:name'}
+
+count 'emp'
+
+truncate 'emp'
+
+update the data
+
+put 'emp','row1','personal:city','Delhi'
+
+disable the table
+disable ‘emp’
+
+is_disabled 'emp'
+
+disable_all 'r.*'
+
+enable ‘emp’
+
+is_enabled 'emp'
+
+describe 'emp'
+
+
+In the following example, the maximum number of cells is set to 5.
+
+hbase(main):003:0> alter 'emp', NAME ⇒ 'personal data', VERSIONS ⇒ 5
+
+alter 'emp', READONLY
+
+alter 'emp','delete'⇒'professional'
+
+ exists 'emp'
+
+disable 'emp'
+
+drop 'emp'
+
+drop_all 'e.*'
+
+
+
+
+
+

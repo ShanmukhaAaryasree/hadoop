@@ -1,0 +1,159 @@
+TABLE CREATION
+
+create table if not exists customer(customer_id int,
+customer_name_city array<string>,
+country string,
+pincode int) 
+row format delimited fields terminated by ',' 
+collection items terminated by':' lines terminated by'\n' 
+stored as textfile;
+
+load data local inpath 'hivedata/table1.txt' into table customer;
+
+
+
+set hive.cli.print.current.db=true;
+
+set hive.cli.print.header=true;
+
+
+create external table  if not exists customer1(customer_id int,
+customer_name_city array<string>,
+country string,
+pincode int) 
+row format delimited fields terminated by',' 
+collection items terminated by':' lines terminated by'\n' 
+stored as textfile;
+load data local inpath '/home/ubh01/hivedata/table1.txt' into table customer1;
+
+
+create external table if not exists customer2(customer_id int,
+customer_name_city array<string>,
+country string,
+pincode int) 
+row format delimited fields terminated by',' 
+collection items terminated by':' lines terminated by'\n' 
+stored as textfile location'/user/hive/customer2'
+
+
+create table employee(empno int,
+ename string,
+job string,
+sal int,
+mgr int,
+deptname string,
+location String)
+row format delimited fields terminated by',' lines terminated by'\n' stored as textfile ;
+
+load data local inpath 'hivedata/employee.txt' into table employee;
+
+load data local inpath 'hivedata/employee.txt'  overwrite  into table employee1;
+
+
+create table employee1  select * from employee;
+
+create table employee2  select * from employee where 10=20;
+
+
+insert into employee2 select * from emplyee;
+
+insert overwrite table employee1 select * from employee;
+
+create table developer_tab (id int,name string,desg string) stored as textfile;
+
+create table manager_tab (id int,name string,desg string) stored as textfile;
+
+from employee insert into table developer_tab select empno,ename,job where job ='Developer' insert into table manager_tab select empno,ename,job where job='Mgr';
+
+alter table employee add columns(email string);
+
+alter table employee change column empno employee_no int;
+
+alter table employee rename to employee_1;
+
+alter table employee replace columns(employee_no string , ename string);
+
+
+create table order(empno int,
+ename string,
+job string,
+sal int,
+mgr int,
+deptname string,
+location String)
+row format delimited fields terminated by',' lines terminated by'\n' stored as textfile ;
+
+
+create table orders(col1 string, col2 int) row format delimited fields terminated by ',' stored as textfile;
+
+Non partitioned table
+create table if not exists dept (deptno int,
+deptname string , 
+empname string, 
+sal int) 
+row format delimited 
+fields terminated by',' 
+lines terminated by'\n'stored as textfile;
+
+Partitioned table
+create table if not exists part_dept (
+deptno int,
+empname string,
+sal int) 
+partitioned by (deptname string) 
+row format delimited fields terminated by',' 
+lines terminated by'\n'stored as textfile;
+
+Static partitioning Load
+insert into table part_dept partition (deptname = 'HR') 
+select deptno,empname,sal from dept where deptname = 'HR'; 
+
+insert into table part_dept partition (deptname = 'Accounts') select deptno,empname,sal from dept where deptname = 'Accounts'; 
+
+insert into table part_dept partition (deptname = 'Marketing') select deptno,empname,sal from dept where deptname = 'Marketing';
+
+insert into table part_dept partition (deptname = 'Sales') select deptno,empname,sal from dept where deptname = 'Sales'; 
+ 
+
+show partitions part_dept;
+
+
+load data local inpath'/home/jivesh/act'into table part_tab partition( deptname ='XZ');
+
+set hive.exec.dynamic.partition=true;    
+set hive.exec.dynamic.partition.mode=nonstrict;
+
+create table if not exists part_dept1 
+(deptno int,empname string,sal int) 
+partitioned by (deptname string) 
+row format delimited fields terminated by',' 
+lines terminated by'\n'stored as textfile;
+
+Dynamic partitioning Load
+insert into table part_dept1 partition (deptname) 
+select deptno,empname,sal,deptname from dept
+
+
+
+set hive.enforce.bucketing =true
+
+
+create table if not exists dept_buck (deptno int, empname string, sal int, location string ) partitioned by (deptname string) clustered by (location) into 4 buckets  row format delimited fields terminated by ',' lines terminated by '\n' stored as textfile;
+
+insert into dept_buck partition (deptname) select deptno,empname,sal,loc,deptname from dept_loc;
+
+table sample
+select * from dept_buck  tablesample( bucket 1 out of 4  on location);
+
+CREATE TABLE EMPLOYEES(EMPLOYEE_ID INT,FIRST_NAME STRING,LAST_NAME STRING,EMAIL STRING,PHONE_NUMBER STRING,HIRE_DATE STRING,JOB_ID STRING,SALARY INT,MANAGER_ID INT,	DEPTNO INT ) row format delimited fields terminated by ',' lines terminated by '\n'stored as textfile TBLPROPERTIES ("skip.header.line.count"="1");
+
+
+load data local inpath 'hivedata/employees.csv' into table employees;
+
+
+CREATE TABLE DEPT(DEPTNO INT, DNAME STRING) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LINES TERMINATED BY '\n' STORED AS TEXTFILE TBLPROPERTIES ("skip.header.line.count"="1");
+
+
+
+
+
